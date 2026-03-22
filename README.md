@@ -56,6 +56,17 @@ For static hosting of `dist/`, configure the same paths on your reverse proxy or
 
 `scripts/build-manhattan-tiles.sh` documents clipping NYC footprints and running Tippecanoe for custom building tiles.
 
+## Git commits (no tooling trailers)
+
+This repository sets **`core.hooksPath`** to `scripts/git-hooks`. The `prepare-commit-msg` hook strips lines like `Made-with: Cursor` so commits are not annotated with automated trailers. See `scripts/git-hooks/README.md`. After a fresh clone, run:
+
+```bash
+chmod +x scripts/git-hooks/prepare-commit-msg
+git config core.hooksPath scripts/git-hooks
+```
+
+In your editor, avoid enabling options that add `git commit --trailer` (e.g. “Made with Cursor”) to every commit.
+
 ## Notes
 
 - Live camera **video** may require a separate agreement with NYC DOT; this app uses the same **JPEG snapshot** URL the public site uses for NYCTMC ids only.

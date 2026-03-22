@@ -1,0 +1,14 @@
+#!/bin/sh
+# Strips tooling-added commit trailers (e.g. "Made-with: Cursor") from the message
+# before the commit is finalized. Enable with: git config core.hooksPath scripts/git-hooks
+#
+# Does not remove Signed-off-by or other trailers you add yourself in the editor body.
+
+msg_file=$1
+[ -n "$msg_file" ] && [ -f "$msg_file" ] || exit 0
+
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT
+
+# Drop common automated trailer lines (case-insensitive key)
+grep -viE '^Made-with:' "$msg_file" > "$tmp" && mv "$tmp" "$msg_file"
