@@ -34,9 +34,21 @@ type GraphQLResponse = {
 /** Official viewer (no per-camera deep links; use map to find the same location). */
 export const NYCTMC_WEB_URL = "https://nyctmc.org/";
 
+/**
+ * Same-origin URL for POSTing the cameras query. In dev, must go through Vite proxy
+ * (`/api/nyctmc-graphql` or `/graphql`); do not use `https://nyctmc.org/graphql` in the
+ * browser — CORS will block it.
+ */
 export function trafficCamerasGraphqlUrl(): string {
   const fromEnv = import.meta.env.VITE_NYCTMC_GRAPHQL_URL?.trim();
-  if (fromEnv) return fromEnv;
+  if (fromEnv) {
+    // Mis-copy from docs: "/graphql" alone now works (vite proxies it) but canonical is below.
+    if (fromEnv === "/graphql") return "/graphql";
+    if (import.meta.env.DEV && /^https?:\/\/(www\.)?nyctmc\.org\/graphql\/?$/i.test(fromEnv)) {
+      return "/api/nyctmc-graphql";
+    }
+    return fromEnv;
+  }
   return "/api/nyctmc-graphql";
 }
 
